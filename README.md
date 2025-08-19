@@ -39,11 +39,15 @@ A Magento 2 module that adds robust, per-category infinite scroll to category pr
 4. Set "Enable Infinite Scroll" to "Yes" and Save.
    - Note: Default is "No" (disabled) and can be set per store view.
 
+![Alt text](images/config.png)
+
 ## How It Works
 
 - The module adds a boolean attribute `enable_infinite_scroll` to categories and injects a JS component on the category page when the attribute is enabled.
 - The component finds the bottom "Next" link, listens for scroll/viewport intersection, then loads the next page via AJAX, extracts unique product items, appends them to the current list, and replaces pagination while hiding it.
 - After appending, it fires Magento's `contentUpdated` and re-applies `mage/apply` to initialize UI widgets on the new nodes (swatches, add-to-cart, etc.).
+![Alt text](images/scroll.png)
+![Alt text](images/default.png)
 
 ## Validation Checklist (Functional Testing)
 
